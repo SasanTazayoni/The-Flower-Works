@@ -8,9 +8,10 @@ Welcome to The Flower Works README file! This has all the essential information 
 
 The Flower Works is a renowned family-run florist specialising in exquisite floral arrangements and services. It is real business located in west London and has an online presence mainly via Instagram.
 
-I designed and built this website for The Flower Works as a real client project, creating a modern and fully responsive online presence for the business from the ground up. The live site can also be viewed [here](https://the-flower-works.vercel.app/).
+I designed and built this website for The Flower Works as a real client project, creating a modern and fully responsive online presence for the business from the ground up.
 
-The website also live on Hostinger (web hosting service) and this can be viewed [here](https://www.theflowerworks.co.uk).
+- **Current version (Next.js):** [the-flower-works.vercel.app](https://the-flower-works.vercel.app/). This is a preview deployment and is hidden from search engines.
+- **Live business domain:** [theflowerworks.co.uk](https://theflowerworks.co.uk) on Hostinger still serves the previous static HTML version of the site. It will move to the Next.js version at a later date.
 
 ![The Flower Works website on various devices](documentation/responsiveness.png)
 
@@ -280,7 +281,7 @@ As the results show, the website is highly compatible across all browsers.
 
 ## Deployment
 
-The site is built with Next.js static export and hosted on [Hostinger](https://www.hostinger.co.uk/).
+The site is built with Next.js static export (`output: 'export'` in `next.config.ts`).
 
 ### Build
 
@@ -292,15 +293,25 @@ The site is built with Next.js static export and hosted on [Hostinger](https://w
    ```bash
    npm run build
    ```
-   This produces an `out/` directory containing flat HTML, CSS, JS, and asset files.
+   This produces an `out/` directory containing flat HTML, CSS, JS, and asset files, plus `sitemap.xml` and `robots.txt` generated from `src/app/sitemap.ts` and `src/app/robots.ts`.
 
-### Deploy to Hostinger
+### Vercel (current preview)
 
-3. Log into your [Hostinger](https://www.hostinger.co.uk/) control panel.
-4. Open the **File Manager** for your domain (or connect via FTP).
-5. Navigate to the `public_html` directory.
-6. Upload the entire contents of the `out/` directory into `public_html`.
-7. The site will be live at [https://www.theflowerworks.co.uk](https://www.theflowerworks.co.uk).
+The Next.js version is deployed on [Vercel](https://vercel.com/) at [the-flower-works.vercel.app](https://the-flower-works.vercel.app/).
+
+- `vercel.json` adds the security headers (Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy). If you add a new third-party script, font, iframe or form endpoint, add its domain to the Content-Security-Policy or the browser will block it.
+- Builds on Vercel add a `noindex` robots tag to every page (see `src/app/layout.tsx`), so the preview stays out of search results. Builds for any other host are indexable.
+
+### Moving the live domain to Hostinger (not done yet)
+
+[theflowerworks.co.uk](https://theflowerworks.co.uk) currently serves the previous static version of the site. Uploading `out/` to Hostinger's `public_html` as-is would **not** work yet:
+
+- **Page URLs would 404.** The export creates `about.html`, but links, canonical URLs and the sitemap use `/about`. Hostinger doesn't map `/about` to `about.html` by default. Fix this first, either with `trailingSlash: true` in `next.config.ts` (and update the canonical URLs to match) or with an `.htaccess` rewrite.
+- **Next.js prefetch files would 404.** Next.js requests files such as `about/__next.about.__PAGE__.txt`, but the export writes them as `about/__next.about/__PAGE__.txt`. Vercel maps these automatically. On Hostinger, pages still load, but in-site navigation falls back to full page loads unless a rewrite is added.
+- **Security headers would be missing.** `vercel.json` only applies on Vercel. Copy the same headers into an `.htaccess` file.
+- **Pick one domain.** Canonical URLs use `https://theflowerworks.co.uk` (set once in `src/lib/site.ts`). Redirect `www.theflowerworks.co.uk` to it with a 301 so search engines see one site.
+
+Test all of the above on Hostinger before switching the domain over.
 
 ## Credits
 

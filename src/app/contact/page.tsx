@@ -1,22 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import PageHeader from '@/components/PageHeader';
 import ContactDetails from '@/components/ContactDetails';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/contact',
   title: 'Contact Us | The Flower Works Florist, West London',
   description:
     'Contact The Flower Works by phone, email or our online enquiry form. Open Mon–Fri 9am–3:30pm, Sat 9am–1pm. Local delivery across West London.',
-  alternates: { canonical: 'https://theflowerworks.co.uk/contact' },
-  openGraph: {
-    type: 'website',
-    siteName: 'The Flower Works',
-    url: 'https://theflowerworks.co.uk/contact',
-    title: 'Contact Us | The Flower Works Florist, West London',
-    description:
-      'Contact The Flower Works by phone, email or our online enquiry form. Open Mon–Fri 9am–3:30pm, Sat 9am–1pm. Local delivery across West London.',
-    images: 'https://theflowerworks.co.uk/images/hero-image.webp',
-  },
-};
+});
 
 export default function Contact() {
   return (

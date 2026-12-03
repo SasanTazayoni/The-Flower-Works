@@ -1,31 +1,24 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
 import RippleLink from '@/components/RippleLink';
 import TestimonialsCarousel from '@/components/TestimonialsCarousel';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/',
   title: 'The Flower Works | West London Florist & Flower Delivery',
   description:
     "The Flower Works is a family-run florist in Shepherd's Bush, West London. Fresh seasonal bouquets, wreaths, funeral tributes and local delivery.",
-  alternates: { canonical: 'https://theflowerworks.co.uk/' },
-  openGraph: {
-    type: 'website',
-    siteName: 'The Flower Works',
-    url: 'https://theflowerworks.co.uk/',
-    title: 'The Flower Works | West London Florist & Flower Delivery',
-    description:
-      "The Flower Works is a family-run florist in Shepherd's Bush, West London. Fresh seasonal bouquets, wreaths, funeral tributes and local delivery.",
-    images: 'https://theflowerworks.co.uk/images/hero-image.webp',
-  },
-};
+});
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Florist',
-  name: 'The Flower Works',
-  url: 'https://theflowerworks.co.uk',
+  name: SITE_NAME,
+  url: SITE_URL,
   telephone: '0208 960 7114',
   email: 'theflowerworks@live.com',
-  image: 'https://theflowerworks.co.uk/images/hero-image.webp',
+  image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: '24A North Pole Road',

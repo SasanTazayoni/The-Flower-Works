@@ -1,22 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import RippleLink from '@/components/RippleLink';
 import PageHeader from '@/components/PageHeader';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/about',
   title: 'About The Flower Works | Family Florist, West London',
   description:
     'Meet the family team behind The Flower Works — a West London florist with over 30 years of experience in fresh flowers, plants and funeral tributes.',
-  alternates: { canonical: 'https://theflowerworks.co.uk/about' },
-  openGraph: {
-    type: 'website',
-    siteName: 'The Flower Works',
-    url: 'https://theflowerworks.co.uk/about',
-    title: 'About The Flower Works | Family Florist, West London',
-    description:
-      'Meet the family team behind The Flower Works — a West London florist with over 30 years of experience in fresh flowers, plants and funeral tributes.',
-    images: 'https://theflowerworks.co.uk/images/hero-image.webp',
-  },
-};
+});
 
 export default function About() {
   return (

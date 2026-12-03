@@ -1,21 +1,13 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import PageHeader from '@/components/PageHeader';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/gallery',
   title: 'Flower Gallery | The Flower Works West London Florist',
   description:
     'Browse photos of our fresh flower arrangements, seasonal bouquets, wreaths and tributes made by The Flower Works florist in West London.',
-  alternates: { canonical: 'https://theflowerworks.co.uk/gallery' },
-  openGraph: {
-    type: 'website',
-    siteName: 'The Flower Works',
-    url: 'https://theflowerworks.co.uk/gallery',
-    title: 'Flower Gallery | The Flower Works West London Florist',
-    description:
-      'Browse photos of our fresh flower arrangements, seasonal bouquets, wreaths and tributes made by The Flower Works florist in West London.',
-    images: 'https://theflowerworks.co.uk/images/hero-image.webp',
-  },
-};
+});
 
 export default function Gallery() {
   return (

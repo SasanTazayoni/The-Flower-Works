@@ -1,22 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import PageHeader from '@/components/PageHeader';
 import ContactDetails from '@/components/ContactDetails';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/privacy-policy',
   title: 'Privacy Policy | The Flower Works West London Florist',
   description:
     'The privacy policy of The Flower Works explains how we collect, use and protect your personal data when you use our website or order flowers.',
-  alternates: { canonical: 'https://theflowerworks.co.uk/privacy-policy' },
-  openGraph: {
-    type: 'website',
-    siteName: 'The Flower Works',
-    url: 'https://theflowerworks.co.uk/privacy-policy',
-    title: 'Privacy Policy | The Flower Works West London Florist',
-    description:
-      'The privacy policy of The Flower Works explains how we collect, use and protect your personal data when you use our website or order flowers.',
-    images: 'https://theflowerworks.co.uk/images/hero-image.webp',
-  },
-};
+});
 
 export default function PrivacyPolicy() {
   return (
