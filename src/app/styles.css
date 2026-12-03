@@ -1096,7 +1096,10 @@ ul > .nav__item {
 
 .scroll-up-link {
   display: inline-block;
+  /* visibility (not just opacity) keeps the hidden button out of the tab order and away from
+     screen readers; `transition: all` below still fades it out before hiding it. */
   opacity: 0;
+  visibility: hidden;
   background: none;
   cursor: pointer;
   text-align: center;
@@ -1139,6 +1142,7 @@ ul > .nav__item {
 
 .show-link {
   opacity: 1;
+  visibility: visible;
 }
 
 @media screen and (max-width: 1024px) {

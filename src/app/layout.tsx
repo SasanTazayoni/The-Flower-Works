@@ -4,6 +4,7 @@ import { SITE_NAME, SITE_URL, THEME_COLOR } from '@/lib/site';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
+import { SKIP_LINK_ID } from '@/lib/ids';
 import Scripts from '@/components/Scripts';
 
 // The Vercel deployment is a preview only (the live domain still serves the old site),
@@ -49,7 +50,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
       </head>
       <body>
-        <a href="#main-content" className="skip-link">
+        <a href="#main-content" id={SKIP_LINK_ID} className="skip-link">
           Skip to main content
         </a>
         <header>
