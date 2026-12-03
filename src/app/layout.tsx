@@ -5,9 +5,15 @@ import Footer from '@/components/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
 import Scripts from '@/components/Scripts';
 
+// The Vercel deployment is a preview only (the live domain still serves the old site),
+// so keep it out of search results. Vercel sets VERCEL=1 during its builds; builds for
+// any other host (e.g. a future Hostinger deploy) stay indexable.
+const isVercelPreview = process.env.VERCEL === '1';
+
 export const metadata: Metadata = {
   title: 'The Flower Works',
   description: 'The Flower Works — West London Florist',
+  ...(isVercelPreview && { robots: { index: false, follow: false } }),
 };
 
 export default function RootLayout({
