@@ -304,14 +304,36 @@ The Next.js version is deployed on [Vercel](https://vercel.com/) at [the-flower-
 
 ### Moving the live domain to Hostinger (not done yet)
 
-[theflowerworks.co.uk](https://theflowerworks.co.uk) currently serves the previous static version of the site. Uploading `out/` to Hostinger's `public_html` as-is would **not** work yet:
+[theflowerworks.co.uk](https://theflowerworks.co.uk) currently serves the previous static version of the site. To replace it with this version:
 
-- **Page URLs would 404.** The export creates `about.html`, but links, canonical URLs and the sitemap use `/about`. Hostinger doesn't map `/about` to `about.html` by default. Fix this first, either with `trailingSlash: true` in `next.config.ts` (and update the canonical URLs to match) or with an `.htaccess` rewrite.
-- **Next.js prefetch files would 404.** Next.js requests files such as `about/__next.about.__PAGE__.txt`, but the export writes them as `about/__next.about/__PAGE__.txt`. Vercel maps these automatically. On Hostinger, pages still load, but in-site navigation falls back to full page loads unless a rewrite is added.
-- **Security headers would be missing.** `vercel.json` only applies on Vercel. Copy the same headers into an `.htaccess` file.
-- **Pick one domain.** Canonical URLs use `https://theflowerworks.co.uk` (set once in `src/lib/site.ts`). Redirect `www.theflowerworks.co.uk` to it with a 301 so search engines see one site.
+1. Run `npm run build`.
+2. In Hostinger's **File Manager** (or over FTP), back up the current contents of `public_html`, then empty it.
+3. Upload the entire contents of `out/` into `public_html`. **Include the hidden `.htaccess` file**: some FTP clients and file pickers hide files that start with a dot.
 
-Test all of the above on Hostinger before switching the domain over.
+`public/.htaccess` (copied into `out/` by the build) handles what Vercel does automatically:
+
+- **Clean URLs:** serves `about.html` for `/about`, and redirects `/about/` to `/about`.
+- **HTTPS and one domain:** 301-redirects `http://` to `https://`, and `www.theflowerworks.co.uk` to `theflowerworks.co.uk`, which matches the canonical URLs set in `src/lib/site.ts`. An `http://www.` address needs only one redirect.
+- **Next.js prefetch files:** maps requests such as `about/__next.about.__PAGE__.txt` to the exported `about/__next.about/__PAGE__.txt`.
+- **Security headers:** the same headers as `vercel.json`, plus HSTS. If you change the Content-Security-Policy, change it in both files.
+- **404 page:** missing pages show the site's own `404.html`.
+
+#### Checks after uploading
+
+| Open | Expected |
+|---|---|
+| `https://theflowerworks.co.uk/about` (and each other page) | The page loads. |
+| `https://theflowerworks.co.uk/about/` | Redirects to `/about`. |
+| `https://www.theflowerworks.co.uk/contact` | Redirects to `https://theflowerworks.co.uk/contact`. |
+| `http://theflowerworks.co.uk/contact` and `http://www.theflowerworks.co.uk/contact` | Each redirects once, straight to `https://theflowerworks.co.uk/contact`. |
+| `https://theflowerworks.co.uk/` | Loads without redirecting. If the browser says "too many redirects", rename `.htaccess` and turn on Hostinger's **Force HTTPS** setting instead. |
+| `https://theflowerworks.co.uk/sitemap.xml` and `/robots.txt` | Both load. |
+| `https://theflowerworks.co.uk/does-not-exist` | Shows the site's 404 page. |
+| Click between pages from the navigation bar | No 404 errors in the browser's DevTools Network tab. |
+| The contact page | The map shows and the form submits. |
+| [securityheaders.com](https://securityheaders.com/) for the domain | Lists the Content-Security-Policy and the other headers. |
+
+If the site shows a **500 Internal Server Error** after uploading, the server has rejected a line in `.htaccess`. Rename the file in `public_html` to turn it off, and the site will load without its rules.
 
 ## Credits
 
