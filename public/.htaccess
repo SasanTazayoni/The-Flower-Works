@@ -6,14 +6,23 @@
 Options -Indexes -MultiViews
 ErrorDocument 404 /404.html
 
+# The export puts a folder of Next.js data files next to each page (about/ beside about.html).
+# Without this, Apache sees the folder and redirects /about to /about/ before the rewrite
+# rules below can serve about.html. Safe because directory listings are off (-Indexes above).
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Let the rules below see /about even though an about/ folder exists (needed with DirectorySlash Off).
+  RewriteOptions AllowNoSlash
 
   # 1a. HTTP -> HTTPS, straight to the bare domain (so http://www... needs only one redirect).
   #     Hostinger's CDN can reach the server over plain HTTP and report the visitor's real scheme in
   #     X-Forwarded-Proto. Checking both stops an endless redirect loop for visitors already on HTTPS.
   RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
   RewriteRule ^ https://theflowerworks.co.uk%{REQUEST_URI} [R=301,L]
 
   # 1b. One canonical host: redirect www to the bare domain (matches SITE_URL in src/lib/site.ts).
@@ -21,8 +30,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://theflowerworks.co.uk%{REQUEST_URI} [R=301,L]
 
   # 2. Drop a trailing slash on page URLs (/about/ -> /about), so each page has one URL.
+  #    Absolute https URL, so the redirect never sends the visitor back to http:// first.
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-  RewriteRule ^(.+)/$ /$1 [R=301,L]
+  RewriteRule ^(.+)/$ https://theflowerworks.co.uk/$1 [R=301,L]
 
   # 3. Clean page URLs: serve about.html for /about.
   #    This must run before Apache sees the about/ folder of Next.js data files next to it.

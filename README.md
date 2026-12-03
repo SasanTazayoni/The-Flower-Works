@@ -333,7 +333,9 @@ The Next.js version is deployed on [Vercel](https://vercel.com/) at [the-flower-
 | The contact page | The map shows and the form submits. |
 | [securityheaders.com](https://securityheaders.com/) for the domain | Lists the Content-Security-Policy and the other headers. |
 
-If the site shows a **500 Internal Server Error** after uploading, the server has rejected a line in `.htaccess`. Rename the file in `public_html` to turn it off, and the site will load without its rules.
+If the site shows a **500 Internal Server Error** after uploading, the server has rejected a line in `.htaccess`. Rename the file in `public_html` to turn it off, and the site will load without its rules. Hostinger's error log names the rejected line. The most likely one is `Options -Indexes -MultiViews`. Delete that line, re-enable the file, and run the checks above again.
+
+The rules were tested on Apache 2.4 in Docker before handover: clean URLs, the HTTPS and www redirects (with no redirect loop behind a CDN), the prefetch files, the 404 page, and the headers on every response, plus every page and in-site navigation in a browser. Hostinger runs LiteSpeed, which reads the same rules, but still run the checks above after uploading.
 
 ## Credits
 
