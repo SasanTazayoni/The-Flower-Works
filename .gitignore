@@ -1,4 +1,13 @@
+# dependencies
 node_modules/
-.github/
+
+# Next.js build output
 .next/
 out/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# local environment variables
+.env*
