@@ -6,7 +6,7 @@ Welcome to The Flower Works README file! This has all the essential information 
 
 ## Introduction
 
-The Flower Works is a renowned family-run florist specialising in exquisite floral arrangements and services. It is real business located in west London and has an online presence mainly via Instagram.
+The Flower Works is a renowned family-run florist specialising in exquisite floral arrangements and services. It is a real business located in West London and has an online presence mainly via Instagram.
 
 I designed and built this website for The Flower Works as a real client project, creating a modern and fully responsive online presence for the business from the ground up.
 
@@ -23,7 +23,7 @@ I designed and built this website for The Flower Works as a real client project,
 - As a user, I want to be able to see the prices of products without having to search through various pages.
 - As a user, I want to be able to browse through a variety of floral arrangements to see what is available to me.
 - As a user, I want to be able to contact someone to ask specific questions and make delivery orders.
-- As a user, I want to be able to be able to find the business location.
+- As a user, I want to be able to find the business location.
 - As a user, I want to be able to navigate around the website easily.
 
 ### Design
@@ -36,39 +36,23 @@ This combination creates a visually appealing and captivating colour palette tha
 
 ### Typography
 
-- 'Playfair Display' is the font used for headings with a fallback of the font-stack 'Arial, Helvetica, sans-serif'. Playfair Display is aesthetically pleasing and easily readable. From the multiple suggestions online, this seemed like the most appropriate choice due its vintage appeal.
-- 'Roboto' is the font used for the body text with a fallback of the font-stack 'Arial, Helvetica, sans-serif'. Roboto is optimised for web usage and is a popular pairing with Playfair Display. Roboto is also renowned for it versatility, visual appeal and accessibility therefore was a natural choice for the body text.
+- 'Playfair Display' is the font used for headings with a fallback of the font-stack 'Arial, Helvetica, sans-serif'. Playfair Display is aesthetically pleasing and easily readable. From the multiple suggestions online, this seemed like the most appropriate choice due to its vintage appeal.
+- 'Roboto' is the font used for the body text with a fallback of the font-stack 'Arial, Helvetica, sans-serif'. Roboto is optimised for web usage and is a popular pairing with Playfair Display. Roboto is also renowned for its versatility, visual appeal and accessibility therefore was a natural choice for the body text.
 
 ### Imagery
 
-The images play a vital role in terms of the user experience on a florist website. They are able to captivate visitors and convey the beauty and essence of flowers in a way that words alone cannot. All images have been supplied by the business owner and are used with permission.
+The images play a vital role in terms of the user experience on a florist website. They are able to captivate visitors and convey the beauty and essence of flowers in a way that words alone cannot. All images apart from the hero image have been supplied by the business owner and are used with permission. The hero image is from Pexels.
 
 - The logo image is a simple but effective icon that can be reused across many other platforms representing the business brand.
 - The hero image is purposely vibrant and beautiful and gives a positive association with the business.
 - The image on the about page shows a view of the front of the business.
 - The services images show a sample of some of the flowers offered by the business.
-- The gallery has been carefully designed with images that are Photoshop-editted so that they are aligned centrally, showing the flowers clearly. This page is extremely important for customers and therefore extra effort has been put into its design so that all images are clear and of high-quality on all screen sizes.
+- The gallery has been carefully designed with images that are Photoshop-edited so that they are aligned centrally, showing the flowers clearly. This page is extremely important for customers and therefore extra effort has been put into its design so that all images are clear and of high-quality on all screen sizes.
 - The contact page features an image of the business owner.
 
 ### Overview
 
 The website is thoughtfully crafted to emanate a vibrant sense of beauty. It seamlessly combines accessibility with small yet impactful features, creating a modern, artistic and elegantly simplistic design.
-
-## Wireframes
-
-All Wireframes were designed for larger screens such as laptops or computers; for medium sized screens such as tablets or large phones; and for small screens down to the smallest phone display. The wireframes can be viewed here:
-
-[Home page](https://imgur.com/gokHG2Y) / [Home page mobile](https://imgur.com/Z3PfRbB)
-
-[About page](https://imgur.com/nih7hYC) / [About page mobile](https://imgur.com/LneqiiU)
-
-[Services page](https://imgur.com/f8ZBskQ) / [Services page mobile](https://imgur.com/h8ZCngu)
-
-[Gallery page](https://imgur.com/LG0Pxkk) / [Gallery page mobile](https://imgur.com/AROpZsU)
-
-[Contact page](https://imgur.com/4oEYQZa) / [Contact page mobile](https://imgur.com/7EmRjfs)
-
-The wireframes do not fully correspond with the end product due to multiple changes made throughout the production phase.
 
 ## Features
 
@@ -149,7 +133,6 @@ The wireframes do not fully correspond with the end product due to multiple chan
 - [Font Awesome](https://fontawesome.com/) (free icons, installed from npm) used for icons. Only the icons listed in `src/lib/icons.ts` are bundled.
 - [Coolors](https://coolors.co/) used to display colour palette used on the website.
 - [Looka](https://looka.com/) used to create brand logo.
-- [imgur](https://imgur.com/) used to host wireframe images.
 - [Google Fonts](https://fonts.google.com/) 'Playfair Display' and 'Roboto', self-hosted at build time with `next/font`, so visitors' browsers never contact Google.
 - [Google Maps](https://www.google.co.uk/maps) used to import business location to the contact page.
 - [Github](https://github.com/) used to host repository.
@@ -157,16 +140,15 @@ The wireframes do not fully correspond with the end product due to multiple chan
 - [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) used for performance review.
 - [Caniuse](https://caniuse.com/) used to check compatibility of code syntax with other browsers.
 - [PowerMapper](https://www.powermapper.com/) used to check compatibility of website with other browsers.
-- [Amiresposive](https://amiresponsive.co.uk/) used to display website on the most common devices.
+- [Am I Responsive](https://amiresponsive.co.uk/) used to display website on the most common devices.
 - [Photoshop](https://www.adobe.com/uk/products/photoshop/) used to resize photos.
 - [Tinypng](https://tinypng.com/) used to compress image files for better performance.
 - [Block-element-modifier naming convention](https://www.geeksforgeeks.org/understanding-the-css-bem-convention/) used for naming CSS classes.
 - Scroll animations (fade-in, flip-down, zoom-in-up) are built in (`src/components/ScrollAnimations.tsx`), modelled on the [AOS](https://github.com/michalsnik/aos) library the site originally used. Content is never hidden for visitors without JavaScript or with reduced motion turned on.
 - [Formspree](https://formspree.io/) used in the enquiries form to provide a backend, enabling efficient routing of email enquiries directly to the business owner.
 - [ChatGPT](https://chat.openai.com/) used to generate placeholder text and to verify code.
-- [Unsplash](https://unsplash.com/) used to obtain placeholder pictures for the gallery and services page.
-- [Pexels](https://www.pexels.com/) used to obtain placeholder pictures for the gallery and services page, and the hero image on the home page.
-- [The Flower Works Instagram](https://www.instagram.com/flowerworksw10/?hl=en-gb) used with permission from business owners for placeholder images for the about and contact page.
+- [Pexels](https://www.pexels.com/) used to obtain the hero image on the home page.
+- [The Flower Works Instagram](https://www.instagram.com/flowerworksw10/), linked from the site for more photos of the business's work.
 - [Cloudconvert](https://cloudconvert.com/) used to convert images to webp format.
 
 ## Testing
@@ -194,11 +176,10 @@ At the completion or heavy editing of sections, I used the following websites to
 ### Testing User Stories from (UX) section
 
 - As a user, I want to be able to understand the business brand at a first look.
-  _ The hero image prominently conveys the essence of the business as a florist on the home page, while the logo effectively captures and represents the brand identity of the business. Furthermore, the name 'The  
-  Flower Works' distinctly emphasizes and signifies the nature of the business.
-  _ Screenshot of the home page hero image:
-  <br>
-  <br> ![Home page](documentation/SS1.png)
+  - The hero image prominently conveys the essence of the business as a florist on the home page, while the logo effectively captures and represents the brand identity of the business. Furthermore, the name 'The Flower Works' distinctly emphasizes and signifies the nature of the business.
+  - Screenshot of the home page hero image:
+    <br>
+    <br> ![Home page](documentation/SS1.png)
 
 - As a user, I want to be able to see the prices of products without having to search through various pages.
   - The pricing of flowers is determined based on the specific type of order or requested service. The home page provides an overview of the pricing, while the services page offers a comprehensive breakdown of the different pricing options available.
@@ -223,7 +204,7 @@ At the completion or heavy editing of sections, I used the following websites to
   - Screenshot of enquiries form on contact page:
     <br>
     <br> ![Enquiries form](documentation/SS7.png)
-- As a user, I want to be able to be able to find the business location.
+- As a user, I want to be able to find the business location.
   - The contact page features an embedded Google Maps location that includes an image and the business address, allowing users to easily locate and navigate to our establishment.
   - Screenshot of Google Maps:
     <br>
@@ -271,14 +252,14 @@ At the completion or heavy editing of sections, I used the following websites to
 
 ### Lighthouse
 
-Lighthouse was a helpful tool for checking where where the website was experiencing the most issues.
+Lighthouse was a helpful tool for checking where the website was experiencing the most issues.
 
-![Scroll up button](documentation/lighthouse.png)
+![Lighthouse report](documentation/lighthouse.png)
 
 The results indicate that the website is of excellent quality. There are a few issues that were raised:
 
-- High quality images can be a detriment to users with a slow connection speed and therefore need further optimisation. Since the existing pictures are all placeholders, it is unnecessary to optimise until the real pictures are delivered.
-- List items should be direct children of a unordered list or ordered list element for proper list structure. While this doesn't significantly impact accessibility, it is a best practice that has been kept in mind throughout development.
+- High quality images can be a detriment to users with a slow connection speed and therefore need further optimisation.
+- List items should be direct children of an unordered list or ordered list element for proper list structure. While this doesn't significantly impact accessibility, it is a best practice that has been kept in mind throughout development.
 - The website may have some font sizes that are too small for optimal readability on mobile screens (below 12px). While the font sizes are never below 10px, a minimum of 12px is recommended for text to ensure better mobile-friendly experience and readability.
 
 ### PowerMapper
