@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/metadata';
 import PageHeader from '@/components/PageHeader';
+import ExternalLink from '@/components/ExternalLink';
+import { INSTAGRAM_URL } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   path: '/gallery',
@@ -28,13 +30,7 @@ export default function Gallery() {
         <p className="gallery__text">
           Please see our{' '}
           <span className="bold">
-            <a
-              href="https://www.instagram.com/flowerworksw10/?hl=en-gb"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Instagram
-            </a>
+            <ExternalLink href={INSTAGRAM_URL}>Instagram</ExternalLink>
           </span>{' '}
           for more photos.
         </p>

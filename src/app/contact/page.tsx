@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/metadata';
 import PageHeader from '@/components/PageHeader';
 import ContactDetails from '@/components/ContactDetails';
+import { OPENING_HOURS, OPENING_HOURS_SUMMARY, formatTime } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   path: '/contact',
   title: 'Contact Us | The Flower Works Florist, West London',
-  description:
-    'Contact The Flower Works by phone, email or our online enquiry form. Open Mon–Fri 9am–3:30pm, Sat 9am–1pm. Local delivery across West London.',
+  description: `Contact The Flower Works by phone, email or our online enquiry form. Open ${OPENING_HOURS_SUMMARY}. Local delivery across West London.`,
 });
 
 export default function Contact() {
@@ -21,8 +21,13 @@ export default function Contact() {
               <p>If you have any questions please contact us via the following:</p>
               <ContactDetails />
               <p>Our opening hours are:</p>
-              <p><span className="bold">Mondays - Fridays at 9:00AM - 3:30PM</span></p>
-              <p><span className="bold">Saturdays at 9:00AM - 1:00PM</span></p>
+              {OPENING_HOURS.map(({ label, opens, closes }) => (
+                <p key={label}>
+                  <span className="bold">
+                    {`${label} at ${formatTime(opens)} - ${formatTime(closes)}`}
+                  </span>
+                </p>
+              ))}
             </div>
             <img
               src="/images/contact-owner.webp"

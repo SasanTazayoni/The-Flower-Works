@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/metadata';
 import RippleLink from '@/components/RippleLink';
+import ExternalLink from '@/components/ExternalLink';
+import { INSTAGRAM_URL } from '@/lib/site';
 import PageHeader from '@/components/PageHeader';
 
 export const metadata: Metadata = pageMetadata({
@@ -36,15 +38,9 @@ export default function About() {
               our heartfelt condolences and offer a diverse range of wreaths and sprays, priced from
               £30 to £500. Please feel free to call us for updated prices as they may vary
               throughout the year. Our{' '}
-              <a
-                href="https://www.instagram.com/flowerworksw10/?hl=en-gb"
-                className="bold link"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit our Instagram page (opens in a new tab)"
-              >
+              <ExternalLink href={INSTAGRAM_URL} className="bold link">
                 Instagram
-              </a>{' '}
+              </ExternalLink>{' '}
               page showcases a plethora of photos, displaying the artistry of our recent work.
             </p>
             <p>

@@ -4,23 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  faAddressCard,
-  faBars,
-  faCircleInfo,
-  faHouse,
-  faImages,
-  faInstagram,
-  faTruck,
-} from '@/lib/icons';
-
-const links = [
-  { href: '/', label: 'Home', icon: faHouse },
-  { href: '/about', label: 'About', icon: faCircleInfo },
-  { href: '/services', label: 'Services', icon: faTruck },
-  { href: '/gallery', label: 'Gallery', icon: faImages },
-  { href: '/contact', label: 'Contact', icon: faAddressCard },
-];
+import ExternalLink from '@/components/ExternalLink';
+import { faBars, faInstagram } from '@/lib/icons';
+import { NAV_LINKS } from '@/lib/navigation';
+import { INSTAGRAM_URL } from '@/lib/site';
 
 const MOBILE_MENU_ID = 'mobile-menu';
 
@@ -73,7 +60,7 @@ export default function Navbar() {
         />
       </picture>
       <ul className="nav__component nav__menu">
-        {links.map(({ href, label }) => (
+        {NAV_LINKS.map(({ href, label }) => (
           <li key={href}>
             <Link
               href={href}
@@ -86,16 +73,14 @@ export default function Navbar() {
         ))}
       </ul>
       <div className="nav__component">
-        <a
-          href="https://www.instagram.com/flowerworksw10/?hl=en-gb"
-          target="_blank"
-          rel="noopener noreferrer"
+        <ExternalLink
+          href={INSTAGRAM_URL}
           aria-label="Visit our Instagram page (opens in a new tab)"
           className="instagram-link"
           data-instagram-tooltip="Check out our Instagram"
         >
           <FontAwesomeIcon icon={faInstagram} />
-        </a>
+        </ExternalLink>
         <button
           ref={togglerRef}
           type="button"
@@ -113,7 +98,7 @@ export default function Navbar() {
         className={`collapsible__content${menuOpen ? ' collapsible--expanded' : ''}`}
         inert={!menuOpen || undefined}
       >
-        {links.map(({ href, label, icon }) => (
+        {NAV_LINKS.map(({ href, label, icon }) => (
           <li key={href} className="nav__item">
             <Link
               href={href}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/metadata';
 import PageHeader from '@/components/PageHeader';
 import ContactDetails from '@/components/ContactDetails';
+import ExternalLink from '@/components/ExternalLink';
 
 export const metadata: Metadata = pageMetadata({
   path: '/privacy-policy',
@@ -37,13 +38,9 @@ export default function PrivacyPolicy() {
             <p>
               Under UK data protection law, we must have a &quot;lawful basis&quot; for collecting
               and using your personal information. You can find out more about lawful bases on the{' '}
-              <a
-                href="https://ico.org.uk/for-organisations/advice-for-small-organisations/privacy-notices-and-cookies/"
-                target="_blank"
-                rel="noopener"
-              >
+              <ExternalLink href="https://ico.org.uk/for-organisations/advice-for-small-organisations/privacy-notices-and-cookies/">
                 ICO&apos;s website
-              </a>
+              </ExternalLink>
               .
             </p>
             <p>Your data protection rights include:</p>
@@ -144,9 +141,9 @@ export default function PrivacyPolicy() {
                 from Google Maps. When that page loads, your browser connects to Google&apos;s
                 servers, and Google may set cookies and log your IP address and browser information.
                 For more information, see{' '}
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
+                <ExternalLink href="https://policies.google.com/privacy">
                   Google&apos;s Privacy Policy
-                </a>
+                </ExternalLink>
                 .
               </li>
             </ul>
@@ -182,13 +179,9 @@ export default function PrivacyPolicy() {
               <p>Helpline number: 0303 123 1113</p>
               <p>
                 Website:{' '}
-                <a
-                  href="https://www.ico.org.uk/make-a-complaint"
-                  target="_blank"
-                  rel="noopener"
-                >
+                <ExternalLink href="https://www.ico.org.uk/make-a-complaint">
                   ico.org.uk/make-a-complaint
-                </a>
+                </ExternalLink>
               </p>
             </address>
           </div>

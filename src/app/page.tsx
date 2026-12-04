@@ -1,7 +1,15 @@
 import type { Metadata } from 'next';
 import { preload } from 'react-dom';
 import { pageMetadata } from '@/lib/metadata';
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  DEFAULT_OG_IMAGE,
+  INSTAGRAM_URL,
+  OPENING_HOURS,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site';
 import RippleLink from '@/components/RippleLink';
 import TestimonialsCarousel from '@/components/TestimonialsCarousel';
 
@@ -17,8 +25,8 @@ const schema = {
   '@type': 'Florist',
   name: SITE_NAME,
   url: SITE_URL,
-  telephone: '0208 960 7114',
-  email: 'theflowerworks@live.com',
+  telephone: CONTACT_PHONE_DISPLAY,
+  email: CONTACT_EMAIL,
   image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
   address: {
     '@type': 'PostalAddress',
@@ -32,21 +40,13 @@ const schema = {
     latitude: 51.5195,
     longitude: -0.2296,
   },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '15:30',
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: 'Saturday',
-      opens: '09:00',
-      closes: '13:00',
-    },
-  ],
-  sameAs: ['https://www.instagram.com/flowerworksw10/'],
+  openingHoursSpecification: OPENING_HOURS.map(({ days, opens, closes }) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: days.length === 1 ? days[0] : days,
+    opens,
+    closes,
+  })),
+  sameAs: [INSTAGRAM_URL],
 };
 
 const heroImages = [

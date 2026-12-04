@@ -1,19 +1,12 @@
 import Link from "next/link";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
-];
+import { NAV_LINKS } from "@/lib/navigation";
 
 export default function Footer() {
   return (
     <footer>
       <section>
         <ul className="footer__menu">
-          {links.map(({ href, label }) => (
+          {NAV_LINKS.map(({ href, label }) => (
             <li key={href}>
               <Link href={href}>{label}</Link>
             </li>
