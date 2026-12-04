@@ -27,6 +27,8 @@ export default function Contact() {
             <img
               src="/images/contact-owner.webp"
               alt="The owner of The Flower Works"
+              width={713}
+              height={887}
               className="contact-card__image"
             />
           </div>

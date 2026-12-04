@@ -25,6 +25,7 @@ export default function Footer() {
           alt="The Flower Works company logo"
           width={140}
           height={144}
+          loading="lazy"
         />
       </section>
       <section className="footer__credits">

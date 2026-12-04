@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${roboto.variable} ${playfair.variable}`} suppressHydrationWarning>
+    <html lang="en-GB"className={`${roboto.variable} ${playfair.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: enableScrollAnimationsScript }} />
       </head>

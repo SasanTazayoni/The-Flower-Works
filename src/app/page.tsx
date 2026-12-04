@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { preload } from 'react-dom';
 import { pageMetadata } from '@/lib/metadata';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
 import RippleLink from '@/components/RippleLink';
@@ -48,22 +49,31 @@ const schema = {
   sameAs: ['https://www.instagram.com/flowerworksw10/'],
 };
 
+const heroImages = [
+  { href: '/images/hero-image.webp', media: '(min-width: 1025px)' },
+  { href: '/images/hero-image-medium.webp', media: '(min-width: 429px) and (max-width: 1024px)' },
+  { href: '/images/hero-image-small.webp', media: '(max-width: 428px)' },
+];
+
 export default function Home() {
+  for (const { href, media } of heroImages) {
+    preload(href, { as: 'image', fetchPriority: 'high', media });
+  }
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <link rel="preload" as="image" href="/images/hero-image.webp" fetchPriority="high" />
-      <section>
-        <div className="hero-wrapper">
-          <div className="hero__container">
-            <h1 className="hero__heading">The Flower Works</h1>
-          </div>
-        </div>
-      </section>
       <main id="main-content">
+        <section>
+          <div className="hero-wrapper">
+            <div className="hero__container">
+              <h1 className="hero__heading">The Flower Works</h1>
+            </div>
+          </div>
+        </section>
         <section className="block">
           <div className="container" data-animate="fade-in">
             <header className="block__header">

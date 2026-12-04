@@ -1397,6 +1397,7 @@ body > footer li {
   border-radius: var(--border-radius);
   float: right;
   width: 600px;
+  height: auto;
   margin-left: 1.5rem;
 }
 
@@ -1637,6 +1638,7 @@ body > footer li {
   border-radius: var(--border-radius);
   object-fit: cover;
   width: 100%;
+  height: auto;
   max-height: 100%;
 }
 
