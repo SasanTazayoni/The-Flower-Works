@@ -30,9 +30,29 @@ describe('Privacy Policy page', () => {
     expect(screen.getByRole('link', { name: CONTACT_EMAIL })).toBeInTheDocument();
   });
 
+  test('shows when it was last updated', () => {
+    render(<PrivacyPolicy />);
+    expect(screen.getByText(/^Last updated: \d{1,2} [A-Z][a-z]+ \d{4}$/)).toBeInTheDocument();
+  });
+
   test('names Formspree as the processor of the enquiry form', () => {
     render(<PrivacyPolicy />);
     expect(screen.getByText(/receive and store customer enquiry/)).toHaveTextContent('Formspree');
+  });
+
+  test('explains that the web host processes visitors’ IP addresses, and names the host', () => {
+    render(<PrivacyPolicy />);
+    expect(screen.getByText(/our hosting provider automatically processes/)).toHaveTextContent(
+      'IP address',
+    );
+    expect(screen.getByText(/host this website and process/)).toHaveTextContent('Hostinger');
+  });
+
+  test('says enquiries may leave the UK, and how that is safeguarded', () => {
+    render(<PrivacyPolicy />);
+    const transfer = screen.getByText(/transferred outside the UK/);
+    expect(transfer).toHaveTextContent('Formspree is based in the United States');
+    expect(transfer).toHaveTextContent(/UK–US data bridge|contractual clauses/);
   });
 
   test('names Google Maps as the only third party that may set cookies', () => {

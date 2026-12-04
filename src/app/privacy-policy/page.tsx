@@ -17,6 +17,7 @@ export default function PrivacyPolicy() {
       <section className="block--grey">
         <div className="container legal-content">
           <PageHeader>Privacy Policy</PageHeader>
+          <p>Last updated: 4 December 2026</p>
           <p>This privacy notice tells you what to expect us to do with your personal information.</p>
           <div className="legal-content__section">
             <h2>Contact details</h2>
@@ -32,6 +33,11 @@ export default function PrivacyPolicy() {
               <li>Names and contact details</li>
               <li>Addresses</li>
             </ul>
+            <p>
+              When you visit this website, our hosting provider automatically processes technical
+              information such as your IP address and browser type so it can deliver the site and
+              keep it secure.
+            </p>
           </div>
           <div className="legal-content__section">
             <h2>Lawful bases and data protection rights</h2>
@@ -122,6 +128,16 @@ export default function PrivacyPolicy() {
             <p>
               <span className="bold">Formspree</span> – They receive and store customer enquiry
               submissions made through our website contact form.
+            </p>
+            <p>
+              <span className="bold">Hostinger</span> – They host this website and process
+              technical information, such as your IP address, when you visit it.
+            </p>
+            <p>
+              Formspree is based in the United States, so enquiry form submissions may be
+              transferred outside the UK. These transfers are protected by the safeguards UK data
+              protection law requires, such as the UK–US data bridge or contractual clauses approved
+              by the ICO.
             </p>
           </div>
           <div className="legal-content__section">
