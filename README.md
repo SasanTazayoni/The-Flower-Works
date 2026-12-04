@@ -171,6 +171,18 @@ The wireframes do not fully correspond with the end product due to multiple chan
 
 ## Testing
 
+### Automated tests
+
+The site has a [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/) suite, set up the same way as Integrate Therapy's. Test files sit next to the code they cover, and `hosting.test.ts` checks `vercel.json` and `public/.htaccess`.
+
+```bash
+npm test               # watch mode
+npm run test:run       # run once
+npm run test:coverage  # run once with a coverage report; fails below 100%
+```
+
+The tests also act as the project's requirements: SEO metadata limits, every page in the sitemap, one `<h1>` per page inside `<main>`, images that exist and have alt text, matching security headers on Vercel and Hostinger, reduced-motion support, visible focus, and content that never stays hidden without JavaScript.
+
 ### Validating
 
 At the completion or heavy editing of sections, I used the following websites to check my code for syntax errors:
