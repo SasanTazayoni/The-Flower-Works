@@ -10,14 +10,9 @@ import ScrollAnimations from '@/components/ScrollAnimations';
 import { SKIP_LINK_ID } from '@/lib/ids';
 import { enableScrollAnimationsScript } from '@/lib/scroll-animations';
 
-// Self-hosted at build time (no request to Google from visitors' browsers). Both are variable
-// fonts, so every weight the CSS uses (400–900) is real rather than synthesised.
 const roboto = Roboto({ subsets: ['latin'], display: 'swap', variable: '--font-roboto' });
 const playfair = Playfair_Display({ subsets: ['latin'], display: 'swap', variable: '--font-playfair' });
 
-// The Vercel deployment is a preview only (the live domain still serves the old site),
-// so keep it out of search results. Vercel sets VERCEL=1 during its builds; builds for
-// any other host (e.g. a future Hostinger deploy) stay indexable.
 const isVercelPreview = process.env.VERCEL === '1';
 
 export const metadata: Metadata = {
@@ -45,7 +40,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // suppressHydrationWarning: the head script adds an attribute to <html> before React hydrates.
     <html lang="en" className={`${roboto.variable} ${playfair.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: enableScrollAnimationsScript }} />

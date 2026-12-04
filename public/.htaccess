@@ -1,57 +1,39 @@
-# Hostinger (Apache/LiteSpeed) configuration for the static Next.js export.
-# `npm run build` copies this file into out/, and it is uploaded to public_html with the rest of out/.
-# Vercel ignores it; the Vercel preview uses vercel.json instead.
-# If anything misbehaves after uploading, deleting this file from public_html restores the defaults.
-
 Options -Indexes -MultiViews
 ErrorDocument 404 /404.html
 
-# The export puts a folder of Next.js data files next to each page (about/ beside about.html).
-# Without this, Apache sees the folder and redirects /about to /about/ before the rewrite
-# rules below can serve about.html. Safe because directory listings are off (-Indexes above).
+# Without this, the about/ data folder makes Apache redirect /about to /about/ before the rewrites run.
 <IfModule mod_dir.c>
   DirectorySlash Off
 </IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # Let the rules below see /about even though an about/ folder exists (needed with DirectorySlash Off).
   RewriteOptions AllowNoSlash
 
-  # 1a. HTTP -> HTTPS, straight to the bare domain (so http://www... needs only one redirect).
-  #     Hostinger's CDN can reach the server over plain HTTP and report the visitor's real scheme in
-  #     X-Forwarded-Proto. Checking both stops an endless redirect loop for visitors already on HTTPS.
+  # Hostinger's CDN may reach the server over HTTP; checking X-Forwarded-Proto prevents a redirect loop.
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
   RewriteRule ^ https://theflowerworks.co.uk%{REQUEST_URI} [R=301,L]
 
-  # 1b. One canonical host: redirect www to the bare domain (matches SITE_URL in src/lib/site.ts).
   RewriteCond %{HTTP_HOST} ^www\.theflowerworks\.co\.uk$ [NC]
   RewriteRule ^ https://theflowerworks.co.uk%{REQUEST_URI} [R=301,L]
 
-  # 2. Drop a trailing slash on page URLs (/about/ -> /about), so each page has one URL.
-  #    Absolute https URL, so the redirect never sends the visitor back to http:// first.
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+)/$ https://theflowerworks.co.uk/$1 [R=301,L]
 
-  # 3. Clean page URLs: serve about.html for /about.
-  #    This must run before Apache sees the about/ folder of Next.js data files next to it.
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^([^.]+)$ $1.html [L]
 
-  # 4. Next.js prefetch data: the browser requests about/__next.about.__PAGE__.txt,
-  #    but the export writes about/__next.about/__PAGE__.txt.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^(.*)/__next\.([^/]+)\.__PAGE__\.txt$ $1/__next.$2/__PAGE__.txt [L]
 </IfModule>
 
 <IfModule mod_headers.c>
-  # Keep these in sync with vercel.json.
+  # Keep in sync with vercel.json.
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com; form-action 'self' https://formspree.io; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-  # HTTPS only, for one year. Subdomains are not included, so other services on the domain are unaffected.
   Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>

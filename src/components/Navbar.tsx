@@ -31,8 +31,6 @@ export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
   const togglerRef = useRef<HTMLButtonElement>(null);
 
-  // Navbar stays mounted across pages, so close the menu whenever the route changes
-  // (link taps, back/forward). Adjusting state during render avoids an extra effect pass.
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
     setMenuOpen(false);

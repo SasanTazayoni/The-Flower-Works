@@ -85,8 +85,6 @@ export default function Contact() {
                   </span>
                 </fieldset>
 
-                {/* Honeypot: hidden from people and screen readers, and out of the tab order.
-                    Formspree discards any submission where a bot has filled it in. */}
                 <div className="form__honeypot" aria-hidden="true">
                   <label htmlFor="gotcha">Leave this field empty</label>
                   <input id="gotcha" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />

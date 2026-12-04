@@ -40,14 +40,8 @@ function usePrefersReducedMotion() {
   );
 }
 
-/**
- * Tabbed carousel following the WAI-ARIA Authoring Practices carousel pattern: a pause/play
- * control, rotation that stops while the pointer or keyboard focus is inside, a slide picker
- * with arrow-key navigation, and only the visible slide exposed to assistive technology.
- */
 export default function TestimonialsCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
-  // null until the visitor presses pause/play; until then, reduced-motion visitors start paused.
   const [pausedByUser, setPausedByUser] = useState<boolean | null>(null);
   const [hovered, setHovered] = useState(false);
   const [focusedWithin, setFocusedWithin] = useState(false);
@@ -58,8 +52,6 @@ export default function TestimonialsCarousel() {
   const paused = pausedByUser ?? prefersReducedMotion;
   const rotating = !paused && !hovered && !focusedWithin;
 
-  // Advance after a full interval on the current slide. Any slide change, manual or automatic,
-  // re-runs this effect, which restarts the countdown.
   useEffect(() => {
     if (!rotating) return;
     const timer = setTimeout(
@@ -87,8 +79,7 @@ export default function TestimonialsCarousel() {
     tabRefs.current[index]?.focus();
   }
 
-  // Only keyboard focus pauses rotation; a mouse click on an arrow also focuses it, and that
-  // shouldn't stop the carousel until the visitor clicks elsewhere.
+  // A mouse click also focuses the arrows; only keyboard focus should pause rotation.
   function handleFocus(e: FocusEvent<HTMLDivElement>) {
     if (e.target.matches(':focus-visible')) setFocusedWithin(true);
   }
