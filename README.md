@@ -167,11 +167,16 @@ The tests also act as the project's requirements: SEO metadata limits, every pag
 
 ### Validating
 
-At the completion or heavy editing of sections, I used the following websites to check my code for syntax errors:
+The code is checked with:
+
+- `npm run lint`: ESLint with Next.js's recommended rules for React, accessibility and Core Web Vitals.
+- `npx tsc --noEmit`: the TypeScript type check, with `strict` and `noUncheckedIndexedAccess` turned on. `npm run build` runs it too.
+- `npm run test:run`: the automated tests above.
+
+At the completion or heavy editing of sections, I also used the following websites to check the HTML and CSS:
 
 - [HTML validator](https://validator.w3.org/)
 - [CSS validator](https://jigsaw.w3.org/css-validator/)
-- [JavaScript validator](https://esprima.org/demo/validate.html)
 
 ### Testing User Stories from (UX) section
 
@@ -270,11 +275,30 @@ As the results show, the website is highly compatible across all browsers.
 
 ### Bugs
 
-- There are no known bugs and any that existed were promptly addressed and fixed.
+#### Fixed
+
+A code audit in December 2026 found and fixed these:
+
+- The mobile menu stayed open after tapping a link, covering the next page.
+- The hidden scroll-to-top button could still be reached with the keyboard, and focus was lost after using it.
+- If the AOS animation library failed to load, the gallery and contact form stayed invisible. The animations are now built in and never hide content without JavaScript.
+- Phones and tablets downloaded the full-size hero image as well as their own smaller one.
+- The testimonials carousel could not be paused and was hard to use with a keyboard or screen reader.
+- The email field rejected addresses longer than 40 characters.
+- Bold text was faked by the browser, because only the regular font weights were loaded.
+- Testing `.htaccess` on Apache in Docker showed that, on Hostinger, every page except Home would have been caught in a redirect loop, and the HTTPS redirect could also loop behind a CDN. Both are fixed and covered by tests.
+
+#### Known limitations
+
+- The light blue link colour (`#7daef8`) is below the WCAG AA contrast ratio for text (2.3:1 on white). It has been kept as part of the site's look.
 
 ## Deployment
 
 The site is built with Next.js static export (`output: 'export'` in `next.config.ts`).
+
+### Requirements
+
+- [Node.js](https://nodejs.org/) 24 or newer. This is set in the `engines` field of `package.json`, so npm warns about older versions and Vercel builds with Node 24.
 
 ### Build
 
@@ -282,7 +306,16 @@ The site is built with Next.js static export (`output: 'export'` in `next.config
    ```bash
    npm install
    ```
-2. Generate the static output:
+2. To work on the site locally, start the development server and open http://localhost:3000:
+   ```bash
+   npm run dev
+   ```
+3. Before deploying, check that lint and the tests pass:
+   ```bash
+   npm run lint
+   npm run test:run
+   ```
+4. Generate the static output:
    ```bash
    npm run build
    ```
