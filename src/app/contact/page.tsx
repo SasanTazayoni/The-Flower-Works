@@ -31,7 +31,7 @@ export default function Contact() {
             </div>
             <img
               src="/images/contact-owner.webp"
-              alt="The owner of The Flower Works"
+              alt="The owner of The Flower Works in the shop, holding a blue and white funeral wreath of hydrangeas, lilies and roses"
               width={713}
               height={887}
               className="contact-card__image"

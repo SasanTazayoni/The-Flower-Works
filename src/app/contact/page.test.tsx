@@ -50,7 +50,7 @@ describe('Contact page', () => {
 
     test("shows the owner's photo at its real size", () => {
       render(<Contact />);
-      const photo = screen.getByAltText('The owner of The Flower Works');
+      const photo = screen.getByAltText(/^The owner of The Flower Works/);
       expect(photo).toHaveAttribute('width', '713');
       expect(photo).toHaveAttribute('height', '887');
     });

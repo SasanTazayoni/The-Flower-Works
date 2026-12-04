@@ -22,7 +22,7 @@ export default function About() {
             <img
               src="/images/about-image.webp"
               className="about__image"
-              alt="The Flower Works shop front"
+              alt="The Flower Works shop front, with potted plants, white orchids and seasonal flowers displayed outside"
               width={749}
               height={749}
               data-animate="fade-in"

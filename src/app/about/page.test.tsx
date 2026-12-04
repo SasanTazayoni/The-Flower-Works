@@ -11,7 +11,7 @@ describe('About page', () => {
 
   test('shows the shop front with its real size, so the layout does not jump', () => {
     render(<About />);
-    const photo = screen.getByAltText('The Flower Works shop front');
+    const photo = screen.getByAltText(/^The Flower Works shop front/);
     expect(photo).toHaveAttribute('src', '/images/about-image.webp');
     expect(photo).toHaveAttribute('width', '749');
     expect(photo).toHaveAttribute('height', '749');

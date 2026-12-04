@@ -24,6 +24,16 @@ describe('Gallery page', () => {
     expect(new Set(alts).size).toBe(alts.length);
   });
 
+  test('describes what each photo shows, rather than labelling it generically', () => {
+    render(<Gallery />);
+    for (const img of screen.getAllByRole('img')) {
+      const alt = img.getAttribute('alt') ?? '';
+      expect(alt.split(' ').length, alt).toBeGreaterThanOrEqual(5);
+      expect(alt, alt).not.toMatch(/^(image|picture|photo) of|arrangement \d|\d+$/i);
+      expect(alt, alt).toMatch(/roses|tulips|lilies|chrysanthemums|hydrangea|orchids|carnations|gerberas|sunflowers/i);
+    }
+  });
+
   test('points to Instagram for more photos', () => {
     render(<Gallery />);
     const link = screen.getByRole('link', { name: /^Instagram/ });
