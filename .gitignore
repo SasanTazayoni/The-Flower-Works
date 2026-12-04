@@ -11,3 +11,6 @@ next-env.d.ts
 
 # local environment variables
 .env*
+
+# test coverage reports
+coverage/
