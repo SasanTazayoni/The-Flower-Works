@@ -12,4 +12,12 @@ export {
   faCircleRight,
   faImages,
 } from '@fortawesome/free-regular-svg-icons';
-export { faAnglesUp, faBars, faCircleInfo, faHouse, faTruck } from '@fortawesome/free-solid-svg-icons';
+export {
+  faAnglesUp,
+  faBars,
+  faCircleInfo,
+  faHouse,
+  faPause,
+  faPlay,
+  faTruck,
+} from '@fortawesome/free-solid-svg-icons';

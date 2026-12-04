@@ -974,6 +974,31 @@ ul > .nav__item {
   right: 15px;
 }
 
+.testimonials__pause {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 15px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--color-primary);
+  background: none;
+  opacity: 0.75;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.testimonials__pause:hover,
+.testimonials__pause:focus {
+  opacity: 1;
+}
+
+.testimonials__pause:focus-visible,
+.testimonials__tab:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .testimonials__tabs {
   background: rgba(237, 211, 255, 0.5);
   display: flex;
@@ -997,6 +1022,7 @@ ul > .nav__item {
   position: relative;
   border-radius: 10px;
   transition: background-color 0.6s;
+  cursor: pointer;
 }
 
 .testimonials__tab[data-active] {
@@ -1037,6 +1063,12 @@ ul > .nav__item {
 
   .testimonials__button.next {
     right: 8px;
+  }
+
+  .testimonials__pause {
+    top: 8px;
+    right: 8px;
+    font-size: 16px;
   }
 
   .testimonials__tabs {

@@ -16,7 +16,7 @@ export default function Gallery() {
         <PageHeader>Our flowers</PageHeader>
         <ul className="grid--1x4" data-animate="fade-in">
           {Array.from({ length: 24 }, (_, i) => i + 1).map((n) => (
-            <li key={n} className="card gallery-card" data-gallery-card="">
+            <li key={n} className="card gallery-card">
               <img
                 src={`/images/gallerypic${n}.webp`}
                 alt={`Flower arrangement ${n} by The Flower Works`}
