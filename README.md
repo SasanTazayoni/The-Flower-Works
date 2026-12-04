@@ -59,11 +59,11 @@ The website is thoughtfully crafted to emanate a vibrant sense of beauty. It sea
 ### Current features
 
 - All pages are designed using Responsive Design and are fully responsive on all devices.
-- Each page includes a footer with navigation links, the company logo, legal pages, and copyright information.
+- Each page includes a footer with navigation links, the company logo, links to the Terms & Conditions and Privacy Policy, and copyright information.
   <br>
   <br> ![Footer](documentation/footer.png)
   <br>
-- The navigation menu collapses on smaller viewports allowing for a more compact view.
+- The navigation menu collapses into a drop-down menu on smaller viewports. It closes when a page is chosen, when Escape is pressed or when you tap outside it, and the current page is highlighted in both menus.
 - The company logo only displays an icon in smaller viewports for simplicity.
   <br>
   <br> Logo:
@@ -81,29 +81,24 @@ The website is thoughtfully crafted to emanate a vibrant sense of beauty. It sea
   <br>
   <br> ![Drop-down menu for small screens](documentation/dropdown.png)
   <br>
-- All buttons have a visual effect that brightens the text when hovered over as well as an additional ripple effect for aesthetics.
+- All buttons have a visual effect that brightens the text when hovered over as well as an additional ripple effect for aesthetics. The ripple is turned off for visitors who prefer reduced motion.
   <br>
   <br> ![Ripple hover effect on buttons](documentation/ripple.png)
   <br>
-- All pages have a navigation button in the bottom right corner to be able to navigate to the top of the page which only appears when scrolling down from the navigation bar.
+- All pages have a button in the bottom right corner that scrolls back to the top of the page. It only appears once you scroll down past the navigation bar, and keyboard users are taken to the top of the page with it.
   <br>
   <br> ![Scroll up button](documentation/SS12.png)
   <br>
-- The testimonials section on the home page features interactive buttons for switching between different testimonials, accompanied by tabs that indicate the corresponding testimonial numbers.
+- The testimonials carousel on the home page moves to the next testimonial every 16 seconds. Visitors can step through them with the arrow buttons or the tabs (the tabs also work with the arrow keys) and stop it with the pause button. It also pauses while the pointer or keyboard focus is on it, and starts paused for visitors who prefer reduced motion.
   <br>
-  <br> Testimonials tabs:
+  <br> ![Testimonials carousel with pause button, arrows and tabs](documentation/testimonials.png)
   <br>
-  <br> ![Testimonials tabs](documentation/testtabs.png)
+- Sections fade, flip or zoom into view as you scroll. Content is never hidden for visitors without JavaScript, and the animations are turned off for visitors who prefer reduced motion.
+- The gallery page has been carefully engineered to showcase flowers on all viewports, and every photo has a description for screen-reader users.
   <br>
-  <br> Testimonials buttons:
+  <br> ![Gallery segment](documentation/SS4.png)
   <br>
-  <br> ![Testimonials button left](documentation/testbtnleft.png) ![Testimonials button right](documentation/testbtnright.png)
-  <br>
-- The gallery page has been carefully engineered to showcase flowers on all viewports.
-  <br>
-  <br> ![Gallery image hover effect](documentation/SS4.png)
-  <br>
-- The enquiries form on the contact page is integrated with the backend server, formspree.io. This integration facilitates efficient handling of enquiries, ensuring that they are directly forwarded to the company's designated email address.
+- The enquiries form on the contact page is integrated with formspree.io, which forwards enquiries directly to the company's email address. Each field shows a hint about what it needs, and a hidden spam trap filters out automated submissions.
   <br>
   <br> ![Enquiries form](documentation/SS7.png)
   <br>
@@ -111,6 +106,13 @@ The website is thoughtfully crafted to emanate a vibrant sense of beauty. It sea
   <br>
   <br> ![Google maps](documentation/SS8.png)
   <br>
+- **Accessibility:** a "Skip to main content" link, visible focus rings for keyboard users, descriptive alt text on every photo, one main heading per page, support for reduced motion, and the page language set to British English for screen readers.
+  <br>
+  <br> ![Keyboard focus ring on a testimonial arrow](documentation/focus.png)
+  <br>
+- **Search engines and sharing:** every page has its own title, description and canonical URL, plus a preview image and text for when it is shared on social media. A sitemap, robots.txt and structured data (the shop's address, phone number and opening hours) help search engines list the business, and a web app manifest provides home-screen icons.
+- **Privacy and security:** Privacy Policy and Terms & Conditions pages. Fonts and icons are served from the site itself, so apart from the Google Map on the Contact page, pages load nothing from third parties. Security headers, including a Content-Security-Policy, are sent on both Vercel and Hostinger.
+- Addresses that don't exist show a "page not found" page.
 
 ## Future features
 
