@@ -146,11 +146,11 @@ The wireframes do not fully correspond with the end product due to multiple chan
 - [Next.js](https://nextjs.org/) used as the React framework with App Router and static export for Hostinger deployment.
 - [React](https://react.dev/) used as the component model for building the UI.
 - [TypeScript](https://www.typescriptlang.org/) used for type-safe JavaScript throughout the codebase.
-- [Font Awesome](https://fontawesome.com/) used for icons.
+- [Font Awesome](https://fontawesome.com/) (free icons, installed from npm) used for icons. Only the icons listed in `src/lib/icons.ts` are bundled.
 - [Coolors](https://coolors.co/) used to display colour palette used on the website.
 - [Looka](https://looka.com/) used to create brand logo.
 - [imgur](https://imgur.com/) used to host wireframe images.
-- [Google Fonts](https://fonts.google.com/) used to import 'Playfair Display' and 'Roboto' fonts.
+- [Google Fonts](https://fonts.google.com/) 'Playfair Display' and 'Roboto', self-hosted at build time with `next/font`, so visitors' browsers never contact Google.
 - [Google Maps](https://www.google.co.uk/maps) used to import business location to the contact page.
 - [Github](https://github.com/) used to host repository.
 - [VS Code](https://code.visualstudio.com/) used to develop project and organise version control.
@@ -161,7 +161,7 @@ The wireframes do not fully correspond with the end product due to multiple chan
 - [Photoshop](https://www.adobe.com/uk/products/photoshop/) used to resize photos.
 - [Tinypng](https://tinypng.com/) used to compress image files for better performance.
 - [Block-element-modifier naming convention](https://www.geeksforgeeks.org/understanding-the-css-bem-convention/) used for naming CSS classes.
-- [AOS animations](https://github.com/michalsnik/aos) is a library used to offer dynamic JavaScript-based animations that can be utilised to create captivating visual effects, including smooth fade-ins and delightful flipping transitions throughout the website.
+- Scroll animations (fade-in, flip-down, zoom-in-up) are built in (`src/components/ScrollAnimations.tsx`), modelled on the [AOS](https://github.com/michalsnik/aos) library the site originally used. Content is never hidden for visitors without JavaScript or with reduced motion turned on.
 - [Formspree](https://formspree.io/) used in the enquiries form to provide a backend, enabling efficient routing of email enquiries directly to the business owner.
 - [ChatGPT](https://chat.openai.com/) used to generate placeholder text and to verify code.
 - [Unsplash](https://unsplash.com/) used to obtain placeholder pictures for the gallery and services page.

@@ -134,35 +134,20 @@ export default function PrivacyPolicy() {
               website does not use any first-party cookies — we do not set cookies ourselves.
             </p>
             <p>
-              However, we use a small number of third-party services that may place cookies or make
-              network requests when you visit our site:
+              Our fonts, icons and animations are served from this website itself, so loading them
+              does not contact any third party.
             </p>
+            <p>One page uses a third-party service that may place cookies or make network requests:</p>
             <ul>
               <li>
-                <span className="bold">Google Fonts</span> – We use Google Fonts to display
-                typefaces on our site. When your browser loads our pages, it connects to
-                Google&apos;s servers to download font files. Google may log your IP address and
-                browser information as part of this. No cookies are set by Google Fonts when loaded
-                this way. For more information, see{' '}
+                <span className="bold">Google Maps</span> – The map on our Contact page is embedded
+                from Google Maps. When that page loads, your browser connects to Google&apos;s
+                servers, and Google may set cookies and log your IP address and browser information.
+                For more information, see{' '}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
                   Google&apos;s Privacy Policy
                 </a>
                 .
-              </li>
-              <li>
-                <span className="bold">Font Awesome</span> – We use Font Awesome to display icons
-                on our site. This is loaded via a hosted kit script, which may set a session cookie
-                to validate kit usage. No personal data is collected or shared. For more
-                information, see{' '}
-                <a href="https://fontawesome.com/privacy" target="_blank" rel="noopener">
-                  Font Awesome&apos;s Privacy Policy
-                </a>
-                .
-              </li>
-              <li>
-                <span className="bold">AOS (Animate On Scroll)</span> – We use AOS to animate page
-                elements as you scroll. This is a purely functional library and does not set cookies
-                or collect any data.
               </li>
             </ul>
             <p>

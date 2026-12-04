@@ -65,7 +65,7 @@ export default function Home() {
       </section>
       <main id="main-content">
         <section className="block">
-          <div className="container" data-aos="fade-in">
+          <div className="container" data-animate="fade-in">
             <header className="block__header">
               <h2>A little about us</h2>
             </header>
@@ -87,7 +87,7 @@ export default function Home() {
           </div>
         </section>
         <section className="block--grey">
-          <div className="container" data-aos="fade-in">
+          <div className="container" data-animate="fade-in">
             <header className="block__header">
               <h2>Our flowers and services</h2>
             </header>

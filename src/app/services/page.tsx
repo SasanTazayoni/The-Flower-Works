@@ -45,7 +45,7 @@ export default function Services() {
   return (
     <main id="main-content">
       <section className="block">
-        <div className="container" data-aos="fade-in">
+        <div className="container" data-animate="fade-in">
           <PageHeader>Services and pricing</PageHeader>
           <p>
             At The Flower Works, we are dedicated to providing a wide range of exceptional floral
@@ -54,7 +54,7 @@ export default function Services() {
             beautiful flowers available. We also offer thoughtful gift items to complement our
             floral creations.
           </p>
-          <div className="services__images" data-aos="fade-in">
+          <div className="services__images" data-animate="fade-in">
             <img src="/images/tulips.jpg" className="services__image" alt="Tulips" loading="lazy" width={200} height={200} />
             <img src="/images/roses.jpg" className="services__image" alt="Roses" loading="lazy" width={200} height={200} />
             <img src="/images/sunflowers.jpg" className="services__image" alt="Sunflowers" loading="lazy" width={200} height={200} />
@@ -92,7 +92,7 @@ export default function Services() {
       </section>
       {serviceBlocks.map((block, i) => (
         <article key={block.title} className={i % 2 === 0 ? 'block--grey' : 'block'}>
-          <div className="container" data-aos="zoom-in-up">
+          <div className="container" data-animate="zoom-in-up">
             <header className="block__header">
               <h2>{block.title}</h2>
             </header>
@@ -102,7 +102,7 @@ export default function Services() {
       ))}
       <section className="block">
         <div className="container">
-          <div className="services__images" data-aos="fade-in">
+          <div className="services__images" data-animate="fade-in">
             <img src="/images/chrysanthemums.jpg" className="services__image" alt="Chrysanthemums" loading="lazy" width={200} height={200} />
             <img src="/images/dahlias.jpg" className="services__image" alt="Dahlias" loading="lazy" width={200} height={200} />
             <img src="/images/hyacinths.jpg" className="services__image" alt="Hyacinths" loading="lazy" width={200} height={200} />

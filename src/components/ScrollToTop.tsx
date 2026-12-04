@@ -1,7 +1,9 @@
 'use client';
 
 import { MouseEvent, useEffect, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { SKIP_LINK_ID } from '@/lib/ids';
+import { faAnglesUp } from '@/lib/icons';
 
 /** The button appears once the page has scrolled this many navbar-heights down. */
 const NAVBAR_HEIGHTS_BEFORE_SHOWING = 2;
@@ -69,7 +71,7 @@ export default function ScrollToTop() {
       aria-label="Scroll to top"
       onClick={handleClick}
     >
-      <i className="fa-solid fa-angles-up" aria-hidden="true"></i>
+      <FontAwesomeIcon icon={faAnglesUp} />
     </button>
   );
 }

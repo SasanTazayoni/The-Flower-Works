@@ -21,7 +21,7 @@ export default function About() {
               src="/images/about-image.webp"
               className="about__image"
               alt="The Flower Works shop front"
-              data-aos="fade-in"
+              data-animate="fade-in"
             />
             <p>
               At The Flower Works, we take pride in being your go-to source for fresh flowers and

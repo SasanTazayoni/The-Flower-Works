@@ -56,7 +56,7 @@ html {
 /* Typography */
 
 body {
-  font-family: "Roboto", Arial, Helvetica, sans-serif;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
   font-size: 24px;
   color: var(--color-body);
   overflow-x: hidden;
@@ -71,13 +71,13 @@ h1 {
   line-height: 90px;
   color: var(--block-light);
   text-align: center;
-  font-family: "Playfair Display", Arial, Helvetica, sans-serif;
+  font-family: var(--font-playfair), Arial, Helvetica, sans-serif;
 }
 
 h2,
 h3 {
   color: var(--color-headings);
-  font-family: "Playfair Display", Arial, Helvetica, sans-serif;
+  font-family: var(--font-playfair), Arial, Helvetica, sans-serif;
   text-align: center;
 }
 
@@ -582,12 +582,12 @@ li > a:hover::after {
   left: 0;
 }
 
-li i {
+li svg {
   fill: var(--color-primary);
 }
 
 li > a:hover,
-li > a:hover i {
+li > a:hover svg {
   color: var(--color-secondary);
   fill: var(--color-secondary);
 }
@@ -605,13 +605,13 @@ li > .active::after {
   margin-right: 60px;
 }
 
-.instagram-link > i {
+.instagram-link > svg {
   font-size: 50px;
   color: var(--color-secondary);
   transition: color 0.3s;
 }
 
-.instagram-link > i:hover {
+.instagram-link > svg:hover {
   color: var(--color-primary);
 }
 
@@ -645,7 +645,7 @@ li > .active::after {
   --scale: 1;
 }
 
-.collapsible__toggler > i {
+.collapsible__toggler > svg {
   display: none;
 }
 
@@ -663,7 +663,7 @@ ul > .nav__item {
   border-bottom: 0.5px solid var(--color-border);
 }
 
-.nav__item i {
+.nav__item svg {
   font-size: 16px;
   width: 20px;
   text-align: center;
@@ -688,7 +688,7 @@ ul > .nav__item {
     margin-right: 50px;
   }
 
-  .instagram-link > i {
+  .instagram-link > svg {
     font-size: 40px;
   }
 
@@ -729,13 +729,13 @@ ul > .nav__item {
     display: none;
   }
 
-  .collapsible__toggler > i {
+  .collapsible__toggler > svg {
     font-size: 40px;
     color: var(--color-secondary);
     transition: 0.3s;
   }
 
-  .collapsible__toggler > i:hover {
+  .collapsible__toggler > svg:hover {
     color: var(--color-primary);
   }
 
@@ -743,7 +743,7 @@ ul > .nav__item {
     margin-right: 20px;
   }
 
-  .collapsible__toggler > i {
+  .collapsible__toggler > svg {
     display: inline-block;
   }
 
@@ -824,11 +824,11 @@ ul > .nav__item {
     margin-right: 12px;
   }
 
-  .instagram-link > i {
+  .instagram-link > svg {
     font-size: 30px;
   }
 
-  .collapsible__toggler > i {
+  .collapsible__toggler > svg {
     font-size: 30px;
   }
 }
@@ -922,7 +922,7 @@ ul > .nav__item {
 .testimonials__card {
   background: var(--block-grey);
   color: var(--color-body);
-  font-family: "Playfair Display", Arial, Helvetica, sans-serif;
+  font-family: var(--font-playfair), Arial, Helvetica, sans-serif;
   font-size: 85%;
   font-weight: bold;
   position: relative;
@@ -1727,4 +1727,44 @@ body > footer li {
   .google-maps__container {
     padding: 10px;
   }
+}
+
+/* Scroll animations (see src/lib/scroll-animations.ts). Values match the old AOS defaults:
+   0.4s ease. The hidden starting states only apply while <html> has data-scroll-animations,
+   which is never set without JavaScript or with reduced motion, so content can't stay hidden. */
+
+[data-scroll-animations] [data-animate] {
+  transition-duration: 0.4s;
+  transition-timing-function: ease;
+}
+
+[data-scroll-animations] [data-animate="fade-in"] {
+  opacity: 0;
+  transition-property: opacity, transform;
+}
+
+[data-scroll-animations] [data-animate="fade-in"].is-visible {
+  opacity: 1;
+  transform: translateZ(0);
+}
+
+[data-scroll-animations] [data-animate="zoom-in-up"] {
+  opacity: 0;
+  transform: translate3d(0, 100px, 0) scale(0.6);
+  transition-property: opacity, transform;
+}
+
+[data-scroll-animations] [data-animate="zoom-in-up"].is-visible {
+  opacity: 1;
+  transform: translateZ(0) scale(1);
+}
+
+[data-scroll-animations] [data-animate="flip-down"] {
+  transform: perspective(2500px) rotateX(100deg);
+  backface-visibility: hidden;
+  transition-property: transform;
+}
+
+[data-scroll-animations] [data-animate="flip-down"].is-visible {
+  transform: perspective(2500px) rotateX(0);
 }

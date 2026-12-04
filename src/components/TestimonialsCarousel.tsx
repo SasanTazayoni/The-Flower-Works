@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCircleLeft, faCircleRight } from '@/lib/icons';
 
 const testimonials = [
   {
@@ -55,7 +57,7 @@ export default function TestimonialsCarousel() {
   }
 
   return (
-    <div className="card testimonials__card" data-testimonials="" data-aos="flip-down">
+    <div className="card testimonials__card" data-testimonials="" data-animate="flip-down">
       <div data-testimonials-content="" aria-live="polite">
         {testimonials.map((testimonial, index) => (
           <blockquote
@@ -94,7 +96,7 @@ export default function TestimonialsCarousel() {
         data-testimonials-button="previous"
         onClick={() => handleNavButton(-1)}
       >
-        <i className="fa-regular fa-circle-left"></i>
+        <FontAwesomeIcon icon={faCircleLeft} />
       </button>
       <button
         className="testimonials__button next"
@@ -102,7 +104,7 @@ export default function TestimonialsCarousel() {
         data-testimonials-button="next"
         onClick={() => handleNavButton(1)}
       >
-        <i className="fa-regular fa-circle-right"></i>
+        <FontAwesomeIcon icon={faCircleRight} />
       </button>
     </div>
   );

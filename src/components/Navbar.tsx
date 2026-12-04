@@ -3,13 +3,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faAddressCard,
+  faBars,
+  faCircleInfo,
+  faHouse,
+  faImages,
+  faInstagram,
+  faTruck,
+} from '@/lib/icons';
 
 const links = [
-  { href: '/', label: 'Home', icon: 'fa-solid fa-house' },
-  { href: '/about', label: 'About', icon: 'fa-solid fa-circle-info' },
-  { href: '/services', label: 'Services', icon: 'fa-solid fa-truck' },
-  { href: '/gallery', label: 'Gallery', icon: 'fa-sharp fa-regular fa-images' },
-  { href: '/contact', label: 'Contact', icon: 'fa-regular fa-address-card' },
+  { href: '/', label: 'Home', icon: faHouse },
+  { href: '/about', label: 'About', icon: faCircleInfo },
+  { href: '/services', label: 'Services', icon: faTruck },
+  { href: '/gallery', label: 'Gallery', icon: faImages },
+  { href: '/contact', label: 'Contact', icon: faAddressCard },
 ];
 
 const MOBILE_MENU_ID = 'mobile-menu';
@@ -86,7 +96,7 @@ export default function Navbar() {
           className="instagram-link"
           data-instagram-tooltip="Check out our Instagram"
         >
-          <i className="fa-brands fa-instagram" aria-hidden="true"></i>
+          <FontAwesomeIcon icon={faInstagram} />
         </a>
         <button
           ref={togglerRef}
@@ -97,7 +107,7 @@ export default function Navbar() {
           aria-controls={MOBILE_MENU_ID}
           onClick={() => setMenuOpen((prev) => !prev)}
         >
-          <i className="fa-solid fa-bars" aria-hidden="true"></i>
+          <FontAwesomeIcon icon={faBars} />
         </button>
       </div>
       <ul
@@ -113,7 +123,7 @@ export default function Navbar() {
               aria-current={pathname === href ? 'page' : undefined}
               onClick={() => setMenuOpen(false)}
             >
-              <i className={icon} aria-hidden="true"></i> {label}
+              <FontAwesomeIcon icon={icon} /> {label}
             </Link>
           </li>
         ))}

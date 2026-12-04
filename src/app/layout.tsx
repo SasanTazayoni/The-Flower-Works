@@ -1,11 +1,19 @@
 import type { Metadata, Viewport } from 'next';
+import { Playfair_Display, Roboto } from 'next/font/google';
+import '@fortawesome/fontawesome-svg-core/styles.css';
 import './styles.css';
 import { SITE_NAME, SITE_URL, THEME_COLOR } from '@/lib/site';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
+import ScrollAnimations from '@/components/ScrollAnimations';
 import { SKIP_LINK_ID } from '@/lib/ids';
-import Scripts from '@/components/Scripts';
+import { enableScrollAnimationsScript } from '@/lib/scroll-animations';
+
+// Self-hosted at build time (no request to Google from visitors' browsers). Both are variable
+// fonts, so every weight the CSS uses (400–900) is real rather than synthesised.
+const roboto = Roboto({ subsets: ['latin'], display: 'swap', variable: '--font-roboto' });
+const playfair = Playfair_Display({ subsets: ['latin'], display: 'swap', variable: '--font-playfair' });
 
 // The Vercel deployment is a preview only (the live domain still serves the old site),
 // so keep it out of search results. Vercel sets VERCEL=1 during its builds; builds for
@@ -37,17 +45,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the head script adds an attribute to <html> before React hydrates.
+    <html lang="en" className={`${roboto.variable} ${playfair.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://kit.fontawesome.com" />
-        <link rel="preconnect" href="https://unpkg.com" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Roboto&display=swap"
-        />
-        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+        <script dangerouslySetInnerHTML={{ __html: enableScrollAnimationsScript }} />
       </head>
       <body>
         <a href="#main-content" id={SKIP_LINK_ID} className="skip-link">
@@ -59,7 +60,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <ScrollToTop />
-        <Scripts />
+        <ScrollAnimations />
       </body>
     </html>
   );

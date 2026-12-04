@@ -16,7 +16,7 @@ export default function Contact() {
       <section className="block">
         <div className="container">
           <PageHeader>Contact us</PageHeader>
-          <div className="card card--grey grid--1x2" data-aos="flip-down">
+          <div className="card card--grey grid--1x2" data-animate="flip-down">
             <div className="contact-card__content">
               <p>If you have any questions please contact us via the following:</p>
               <ContactDetails />
@@ -34,7 +34,7 @@ export default function Contact() {
       </section>
       <section className="block--grey">
         <div className="container">
-          <div className="card enquiries-form" data-aos="fade-in">
+          <div className="card enquiries-form" data-animate="fade-in">
             <header>
               <h2 className="block__header">Enquiries form</h2>
             </header>
@@ -99,7 +99,7 @@ export default function Contact() {
           <header className="block__header">
             <h2>Where to find us</h2>
           </header>
-          <div className="google-maps__container card card--grey" data-aos="fade-in">
+          <div className="google-maps__container card card--grey" data-animate="fade-in">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.6594556821074!2d-0.22957872305442284!3d51.519463409821604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487610292bd82841%3A0x8bef4d49ab74cfb!2sThe%20Flower%20Works!5e0!3m2!1sen!2suk!4v1688223107502!5m2!1sen!2suk"
               className="google-maps"
