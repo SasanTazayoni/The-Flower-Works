@@ -48,10 +48,13 @@ export default function Contact() {
                     id="fullname"
                     name="fullname"
                     placeholder="Full name"
-                    minLength={1}
-                    maxLength={40}
+                    maxLength={100}
                     required
+                    aria-describedby="fullname-hint"
                   />
+                  <span id="fullname-hint" className="form__hint">
+                    Required. Maximum 100 characters.
+                  </span>
                   <label htmlFor="email">Email</label>
                   <input
                     type="email"
@@ -59,9 +62,13 @@ export default function Contact() {
                     name="email"
                     placeholder="Email"
                     minLength={5}
-                    maxLength={40}
+                    maxLength={254}
                     required
+                    aria-describedby="email-hint"
                   />
+                  <span id="email-hint" className="form__hint">
+                    Required. Enter a valid email address.
+                  </span>
                   <label htmlFor="enquiry">Your enquiry</label>
                   <textarea
                     name="enquiry"
@@ -71,21 +78,25 @@ export default function Contact() {
                     maxLength={300}
                     className="enquiries-form__textarea"
                     required
+                    aria-describedby="enquiry-hint"
                   />
+                  <span id="enquiry-hint" className="form__hint">
+                    Required. Between 10 and 300 characters.
+                  </span>
                 </fieldset>
+
+                {/* Honeypot: hidden from people and screen readers, and out of the tab order.
+                    Formspree discards any submission where a bot has filled it in. */}
+                <div className="form__honeypot" aria-hidden="true">
+                  <label htmlFor="gotcha">Leave this field empty</label>
+                  <input id="gotcha" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
+                </div>
+
                 <div className="button__container">
-                  <button
-                    className="button"
-                    id="enquiry__submit-button"
-                    type="submit"
-                  >
+                  <button className="button" type="submit">
                     Submit
                   </button>
-                  <button
-                    className="button"
-                    id="enquiry__reset-button"
-                    type="reset"
-                  >
+                  <button className="button" type="reset">
                     Clear
                   </button>
                 </div>
@@ -105,7 +116,6 @@ export default function Contact() {
               className="google-maps"
               allowFullScreen
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
               title="Map showing The Flower Works location in West London"
             />
           </div>

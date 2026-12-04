@@ -1692,6 +1692,23 @@ body > footer li {
   width: 100%;
 }
 
+/* Sits under its field; pulls up into the field's 15px bottom margin. */
+.form__hint {
+  display: block;
+  margin: -10px 5px 15px;
+  font-size: max(12px, 0.7em); /* smaller than the labels at every breakpoint */
+  color: var(--color-body);
+}
+
+/* Spam honeypot: off-screen rather than display: none, which some bots skip. */
+.form__honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 @media screen and (max-width: 768px) {
   .enquiries-form {
     margin-top: 15px;
