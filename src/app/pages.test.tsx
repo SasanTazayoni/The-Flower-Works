@@ -11,6 +11,7 @@ import Contact from './contact/page';
 import PrivacyPolicy from './privacy-policy/page';
 import Terms from './terms/page';
 import { mockMatchMedia } from '../../test-utils/media';
+import { nth } from '../../test-utils/nth';
 
 const pages: Record<string, ComponentType> = {
   '/': Home,
@@ -45,7 +46,7 @@ describe.each(Object.entries(pages))('page %s', (_, Page) => {
     const { container } = render(<Page />);
     const h1s = container.querySelectorAll('h1');
     expect(h1s).toHaveLength(1);
-    expect(h1s[0].closest('main')).not.toBeNull();
+    expect(nth(h1s, 0).closest('main')).not.toBeNull();
   });
 
   test('never skips a heading level', () => {
@@ -53,8 +54,8 @@ describe.each(Object.entries(pages))('page %s', (_, Page) => {
     const levels = [...container.querySelectorAll('h1, h2, h3, h4, h5, h6')].map((h) =>
       Number(h.tagName[1]),
     );
-    levels.forEach((level, i) => {
-      if (i > 0) expect(level - levels[i - 1]).toBeLessThanOrEqual(1);
+    levels.slice(1).forEach((level, i) => {
+      expect(level - nth(levels, i)).toBeLessThanOrEqual(1);
     });
   });
 

@@ -16,7 +16,7 @@ function animationsUsedInSource(): string[] {
   return [
     ...new Set(
       files(path.resolve('src')).flatMap((f) =>
-        [...readFileSync(f, 'utf8').matchAll(/data-animate="([\w-]+)"/g)].map((m) => m[1]),
+        [...readFileSync(f, 'utf8').matchAll(/data-animate="([\w-]+)"/g)].flatMap((m) => m.slice(1)),
       ),
     ),
   ];

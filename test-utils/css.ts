@@ -28,7 +28,7 @@ export function parseCss(source: string): CssRule[] {
 
 export function declaration(rule: CssRule, property: string): string | undefined {
   const match = rule.declarations.match(new RegExp(`(?:^|;)\\s*${property}\\s*:\\s*([^;]+)`));
-  return match?.[1].trim();
+  return match?.[1]?.trim();
 }
 
 export const siteCss = () => readFileSync(path.resolve('src/app/styles.css'), 'utf8');

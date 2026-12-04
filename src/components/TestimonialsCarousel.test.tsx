@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import TestimonialsCarousel from './TestimonialsCarousel';
 import { mockMatchMedia, REDUCED_MOTION } from '../../test-utils/media';
+import { nth } from '../../test-utils/nth';
 
 const INTERVAL = 16000;
 
@@ -11,7 +12,7 @@ const slides = () => [...carousel().querySelectorAll<HTMLElement>('[aria-roledes
 const tabs = () => within(screen.getByRole('tablist')).getAllByRole('tab');
 const active = () => slides().findIndex((s) => s.hasAttribute('data-active'));
 const pauseButton = () => screen.getByRole('button', { name: /(pause|play) testimonials/i });
-const liveRegion = () => slides()[0].parentElement!;
+const liveRegion = () => nth(slides(), 0).parentElement!;
 const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
 function stubFocusVisible(value: boolean) {
@@ -61,9 +62,9 @@ describe('TestimonialsCarousel', () => {
     test('has one tab per slide, each controlling its slide', () => {
       render(<TestimonialsCarousel />);
       tabs().forEach((tab, i) => {
-        expect(tab).toHaveAttribute('aria-controls', slides()[i].id);
+        expect(tab).toHaveAttribute('aria-controls', nth(slides(), i).id);
         expect(tab).toHaveAccessibleName(
-          `Testimonial ${i + 1}: ${slides()[i].querySelector('cite')?.textContent}`,
+          `Testimonial ${i + 1}: ${nth(slides(), i).querySelector('cite')?.textContent}`,
         );
       });
     });
@@ -109,9 +110,9 @@ describe('TestimonialsCarousel', () => {
 
     test('clicking a tab shows its slide and selects that tab', () => {
       render(<TestimonialsCarousel />);
-      fireEvent.click(tabs()[2]);
+      fireEvent.click(nth(tabs(), 2));
       expect(active()).toBe(2);
-      expect(tabs()[2]).toHaveAttribute('aria-selected', 'true');
+      expect(nth(tabs(), 2)).toHaveAttribute('aria-selected', 'true');
       expect(tabs().filter((t) => t.getAttribute('aria-selected') === 'true')).toHaveLength(1);
     });
 
@@ -128,16 +129,16 @@ describe('TestimonialsCarousel', () => {
       ['{Home}', 2, 0],
     ])('%s from slide %i goes to slide %i and moves focus', (key, from, to) => {
       render(<TestimonialsCarousel />);
-      fireEvent.click(tabs()[from]);
-      tabs()[from].focus();
-      fireEvent.keyDown(tabs()[from], { key: key.slice(1, -1) });
+      fireEvent.click(nth(tabs(), from));
+      nth(tabs(), from).focus();
+      fireEvent.keyDown(nth(tabs(), from), { key: key.slice(1, -1) });
       expect(active()).toBe(to);
-      expect(tabs()[to]).toHaveFocus();
+      expect(nth(tabs(), to)).toHaveFocus();
     });
 
     test('other keys on the tabs do nothing', () => {
       render(<TestimonialsCarousel />);
-      fireEvent.keyDown(tabs()[0], { key: 'a' });
+      fireEvent.keyDown(nth(tabs(), 0), { key: 'a' });
       expect(active()).toBe(0);
     });
   });
@@ -207,10 +208,10 @@ describe('TestimonialsCarousel', () => {
       fireEvent.focus(pauseButton());
       expect(liveRegion()).toHaveAttribute('aria-live', 'polite');
 
-      fireEvent.blur(pauseButton(), { relatedTarget: tabs()[0] });
+      fireEvent.blur(pauseButton(), { relatedTarget: nth(tabs(), 0) });
       expect(liveRegion()).toHaveAttribute('aria-live', 'polite');
 
-      fireEvent.blur(tabs()[0], { relatedTarget: screen.getByText('Outside') });
+      fireEvent.blur(nth(tabs(), 0), { relatedTarget: screen.getByText('Outside') });
       expect(liveRegion()).toHaveAttribute('aria-live', 'off');
     });
 

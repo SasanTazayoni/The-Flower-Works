@@ -12,6 +12,7 @@ import {
 } from '@/lib/site';
 import { declaration, mediaMatches, parseCss, siteCss } from '../../test-utils/css';
 import { mockMatchMedia } from '../../test-utils/media';
+import { nth } from '../../test-utils/nth';
 
 vi.mock('react-dom', async (importOriginal) => ({
   ...(await importOriginal<typeof import('react-dom')>()),
@@ -23,7 +24,9 @@ function heroImageForWidth(width: number): string {
     (r) => r.selector === '.hero__container' && declaration(r, 'background-image'),
   );
   const applied = rules.filter((r) => mediaMatches(r.media, width)).at(-1);
-  return declaration(applied!, 'background-image')!.match(/url\(([^)]+)\)/)![1];
+  const url = applied && declaration(applied, 'background-image')?.match(/url\(([^)]+)\)/)?.[1];
+  if (!url) throw new Error(`no hero background image at ${width}px`);
+  return url;
 }
 
 describe('Home page', () => {
@@ -51,8 +54,9 @@ describe('Home page', () => {
       const calls = vi.mocked(preload).mock.calls;
       const matching = calls.filter(([, options]) => mediaMatches(options?.media ?? null, width));
       expect(matching).toHaveLength(1);
-      expect(matching[0][0]).toBe(heroImageForWidth(width));
-      expect(matching[0][1]).toMatchObject({ as: 'image', fetchPriority: 'high' });
+      const [href, options] = nth(matching, 0);
+      expect(href).toBe(heroImageForWidth(width));
+      expect(options).toMatchObject({ as: 'image', fetchPriority: 'high' });
     },
   );
 

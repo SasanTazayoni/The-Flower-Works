@@ -2,6 +2,7 @@ import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, render } from '@testing-library/react';
 import ScrollAnimations from './ScrollAnimations';
 import { ENABLED_ATTR, READY_ATTR, VISIBLE_CLASS } from '@/lib/scroll-animations';
+import { nth } from '../../test-utils/nth';
 
 let mockPathname = '/';
 vi.mock('next/navigation', () => ({ usePathname: () => mockPathname }));
@@ -63,8 +64,8 @@ describe('ScrollAnimations', () => {
       </>,
     );
     expect(observers).toHaveLength(1);
-    expect(observers[0].observed).toEqual([getByTestId('el-0'), getByTestId('el-1'), getByTestId('el-2')]);
-    expect(observers[0].options).toEqual({ rootMargin: '0px 0px -120px 0px' });
+    expect(nth(observers, 0).observed).toEqual([getByTestId('el-0'), getByTestId('el-1'), getByTestId('el-2')]);
+    expect(nth(observers, 0).options).toEqual({ rootMargin: '0px 0px -120px 0px' });
   });
 
   test('animates an element in when it scrolls into view', () => {
@@ -107,7 +108,7 @@ describe('ScrollAnimations', () => {
 
   test("starts again for the new page's elements after client-side navigation", () => {
     const { rerender } = render(<ScrollAnimations />);
-    const first = observers[0];
+    const first = nth(observers, 0);
 
     mockPathname = '/gallery';
     rerender(<ScrollAnimations />);
@@ -118,7 +119,7 @@ describe('ScrollAnimations', () => {
   test('stops watching when removed', () => {
     const { unmount } = render(<ScrollAnimations />);
     unmount();
-    expect(observers[0].disconnect).toHaveBeenCalled();
+    expect(nth(observers, 0).disconnect).toHaveBeenCalled();
   });
 
   test('does nothing when animations are off (reduced motion or the fallback fired)', () => {
